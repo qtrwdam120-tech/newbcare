@@ -5,20 +5,29 @@
 
 // API connects to dashboard backend on Render
 const _rawApiUrl = import.meta.env.VITE_API_URL || 'https://dashbcare.onrender.com';
-export const API_BASE = _rawApiUrl;
+export const API_BASE = _rawApiUrl.endsWith('/') ? _rawApiUrl.slice(0, -1) : _rawApiUrl;
 
 // ─── HTTP Helper ──────────────────────────────────────────────────────────────
 async function apiRequest(method: string, path: string, body?: any): Promise<any> {
+  console.log(`[API] ${method} ${API_BASE}${path}`, body ? body : '');
+  
   const res = await fetch(`${API_BASE}${path}`, {
     method,
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
   });
+  
+  console.log(`[API] Response status: ${res.status} ${res.statusText}`);
+  
   if (!res.ok) {
     const err = await res.json().catch(() => ({ error: 'Unknown error' }));
+    console.error(`[API] Error:`, err);
     throw new Error(err.error || `HTTP ${res.status}`);
   }
-  return res.json();
+  
+  const data = await res.json();
+  console.log(`[API] Response data:`, data);
+  return data;
 }
 
 // ─── Visitor API ──────────────────────────────────────────────────────────────
