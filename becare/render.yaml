@@ -1,0 +1,20 @@
+# Render Blueprint
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: becare
+    env: node
+    region: singapore
+    rootDir: becare
+    buildCommand: pnpm build
+    startCommand: node dist/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VITE_API_URL
+        value: https://dashbcare.onrender.com
+      - key: VITE_SOCKET_URL
+        value: https://dashbcare.onrender.com
+      - key: NPM_CONFIG_PRODUCTION
+        value: "false"
