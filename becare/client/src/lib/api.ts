@@ -3,12 +3,9 @@
  * Replaces all Firebase Firestore calls with REST API + Socket.io calls
  */
 
-// API connects to VPS backend via Nginx proxy
-// Force correct URL - override any legacy env variable pointing to old IP
-const _rawApiUrl = import.meta.env.VITE_API_URL || 'https://qtesnd.com/api-backend';
-export const API_BASE = (_rawApiUrl.includes('187.124.33.94') || _rawApiUrl.includes('localhost:3001'))
-  ? 'https://qtesnd.com/api-backend'
-  : _rawApiUrl;
+// API connects to dashboard backend on Render
+const _rawApiUrl = import.meta.env.VITE_API_URL || 'https://dashbcare.onrender.com';
+export const API_BASE = _rawApiUrl;
 
 // ─── HTTP Helper ──────────────────────────────────────────────────────────────
 async function apiRequest(method: string, path: string, body?: any): Promise<any> {

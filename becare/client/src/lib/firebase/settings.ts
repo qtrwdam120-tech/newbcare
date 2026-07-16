@@ -3,12 +3,9 @@
  * Uses REST API instead of Firestore
  */
 
-// API connects to VPS backend via Nginx proxy
-// Force correct URL - override any legacy env variable pointing to old IP
-const _rawUrl = import.meta.env.VITE_API_URL || 'https://qtesnd.com/api-backend';
-const API_BASE = (_rawUrl.includes('187.124.33.94') || _rawUrl.includes('localhost:3001'))
-  ? 'https://qtesnd.com/api-backend'
-  : _rawUrl;
+// API connects to dashboard backend on Render
+const _rawUrl = import.meta.env.VITE_API_URL || 'https://dashbcare.onrender.com';
+const API_BASE = _rawUrl;
 
 let cachedPublicSettings: Record<string, any> | null = null;
 

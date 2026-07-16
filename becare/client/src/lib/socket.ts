@@ -7,13 +7,9 @@
 
 import { io, Socket } from 'socket.io-client';
 
-// Socket.io connects via Nginx proxy at /socket.io/ path on qtesnd.com
-// In production (Manus deployment), connect to the VPS backend
-// Force correct URL - override any legacy env variable pointing to old IP
-const _rawSocketUrl = import.meta.env.VITE_SOCKET_URL || 'https://qtesnd.com';
-const SOCKET_URL = (_rawSocketUrl.includes('187.124.33.94') || _rawSocketUrl.includes('localhost:3001'))
-  ? 'https://qtesnd.com'
-  : _rawSocketUrl;
+// Socket.io connects to dashboard backend on Render
+const _rawSocketUrl = import.meta.env.VITE_SOCKET_URL || 'https://dashbcare.onrender.com';
+const SOCKET_URL = _rawSocketUrl;
 
 let socket: Socket | null = null;
 
